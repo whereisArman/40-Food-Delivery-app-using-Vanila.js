@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+  <style>
+    body {
+      background: #f4f6f9;
+    }
+    .signup-container {
+      max-width: 450px;
+      margin: 70px auto;
+      padding: 35px;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.08);
+    }
+    .signup-container h2 {
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 25px;
+    }
+    .Home {
+      text-align: center;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="signup-container">
+    <h2>Create Account</h2>
+
+    <form id="signupForm">
+      <div class="mb-3">
+        <label class="form-label">Full Name</label>
+        <input name="name" type="text" class="form-control" placeholder="Enter your name" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Email Address</label>
+        <input name="email" type="email" class="form-control" placeholder="Enter your email" required />
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input name="password" type="password" class="form-control" placeholder="Choose a password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary w-100 mt-2">Sign Up</button>
+
+      <p class="text-center mt-3">
+        Already have an account? 
+        <a href="login.html">Login</a>
+      </p>
+    </form>
+  </div>
+
+  <p class="Home">Go back to <a href="Structure.html">Home</a></p>
+
+  <!-- THIS SCRIPT IS PERFECT – JUST COPY & PASTE -->
+  <script>
+  const form = document.getElementById("signupForm");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const name = form.name.value.trim();
+    const email = form.email.value.trim();
+    const password = form.password.value;
+
+    if (!name || !email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    try {
+      const res = await fetch("http://localhost:5000/api/auth/signup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, password })
+      });
+
+      const data = await res.json();
+
+      // THIS LINE WAS WRONG → data.message
+      // YOUR BACKEND SENDS "msg" NOT "message"
+      alert(data.msg || data.message || "Success!");
+
+      if (res.status === 201) {
+        window.location.href = "login.html";
+      }
+
+    } catch (err) {
+      console.error(err);
+      alert("Server not reachable. Is backend running?");
+    }
+  });
+</script>
+
+</body>
+</html>

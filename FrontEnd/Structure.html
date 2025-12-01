@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodExpress - Food Delivery</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#ff6b6b',
+                        secondary: '#4ecdc4',
+                        dark: '#292f36',
+                        light: '#f7fff7',
+                        accent: '#ffe66d',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50">
+    <!-- Header -->
+    <header class="shadow-sm sticky-top">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center py-3">
+                <div class="logo d-flex align-items-center gap-2 text-primary fs-4 fw-bold">
+                    <i class="fas fa-utensils"></i>
+                    <span>FoodExpress</span>
+                </div>
+                
+                <nav class="d-none d-md-block">
+                    <ul class="d-flex list-unstyled gap-4 mb-0">
+                        <li><a href="#" class="nav-link active text-decoration-none text-dark fw-medium">Home</a></li>
+                        <li><a href="#" class="nav-link text-decoration-none text-dark fw-medium">Restaurants</a></li>
+                        <li><a href="#" class="nav-link text-decoration-none text-dark fw-medium">Deals</a></li>
+                        <li><a href="#" class="nav-link text-decoration-none text-dark fw-medium">About</a></li>
+                        <li><a href="#" class="nav-link text-decoration-none text-dark fw-medium">Contact</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="d-flex align-items-center gap-4">
+                    <div class="cart-icon position-relative" id="cartIcon">
+                        <i class="fas fa-shopping-cart fs-5"></i>
+                        <span class="cart-count position-absolute top-0 start-100 translate-middle bg-primary text-white rounded-circle d-flex align-items-center justify-content-center" style="width: 20px; height: 20px; font-size: 12px;">0</span>
+                    </div>
+                    
+                  <div class="auth-buttons d-none d-md-flex gap-2">
+    <button class="btn btn-outline-primary" onclick="goToLogin()">Login</button>
+    <button class="btn btn-primary" onclick="goToSignup()">Sign Up</button>
+</div>
+
+<script>
+    function goToLogin() {
+        window.location.href = "login.html"; 
+    }
+
+    function goToSignup() {
+        window.location.href = "signup.html";
+    }
+</script>
+                    
+                    <button class="mobile-menu-btn d-md-none border-0 bg-transparent fs-4" id="mobileMenuBtn">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero position-relative overflow-hidden">
+        <div class="container position-relative z-1 py-5">
+            <div class="row justify-content-center text-center text-white">
+                <div class="col-lg-8 animate-fade-in">
+                    <h1 class="display-4 fw-bold mb-4 animate-slide-up">Delicious food delivered to your door</h1>
+                    <p class="fs-5 mb-4 animate-slide-up" style="animation-delay: 0.2s;">Order from your favorite restaurants and enjoy a great meal at home</p>
+                    
+                    <div class="search-box mx-auto mt-5 animate-slide-up" style="animation-delay: 0.4s;">
+                        <div class="input-group">
+                            <input type="text" class="form-control border-0 py-3 px-4" placeholder="Search for restaurants or food...">
+                            <button class="btn btn-primary px-4">
+                                <i class="fas fa-search me-2"></i> Search
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="position-absolute top-0 start-0 w-100 h-100 bg-dark opacity-50"></div>
+    </section>
+
+    <!-- Restaurants Section -->
+    <section class="container my-5">
+        <h2 class="section-title text-center fw-bold mb-5 animate-fade-in">Popular Restaurants</h2>
+        
+        <div class="row g-4" id="restaurantsContainer">
+            <!-- Restaurant cards will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section class="container my-5">
+        <h2 class="section-title text-center fw-bold mb-5 animate-fade-in">Today's Specials</h2>
+        
+        <div class="d-flex gap-3 mb-4 overflow-auto pb-2" id="menuCategories">
+            <!-- Category buttons will be dynamically generated -->
+        </div>
+        
+        <div class="row g-4" id="menuItemsContainer">
+            <!-- Menu items will be dynamically generated -->
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal position-fixed top-0 end-0 h-100 bg-white shadow-lg" id="cartModal" style="width: 100%; max-width: 400px; transform: translateX(100%); transition: transform 0.3s ease;">
+        <div class="d-flex flex-column h-100">
+            <div class="cart-header p-4 border-bottom">
+                <h3 class="mb-0">Your Cart</h3>
+                <button class="close-cart border-0 bg-transparent fs-4" id="closeCart">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="cart-items flex-grow-1 overflow-auto p-4" id="cartItems">
+                <!-- Cart items will be dynamically generated -->
+                <div class="text-center py-5">
+                    <i class="fas fa-shopping-cart fs-1 text-muted mb-3"></i>
+                    <p class="text-muted">Your cart is empty</p>
+                </div>
+            </div>
+            
+            <div class="cart-footer p-4 border-top">
+                <div class="cart-total d-flex justify-content-between mb-3 fw-bold fs-5">
+                    <span>Total:</span>
+                    <span id="cartTotal">$0.00</span>
+                </div>
+                <button class="checkout-btn w-100 py-2 border-0 rounded text-white fw-medium" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="overlay position-fixed top-0 start-0 w-100 h-100 bg-dark opacity-50" id="overlay" style="display: none; z-index: 999;"></div>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-5">
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="h5 mb-3 position-relative pb-2">FoodExpress</h3>
+                    <p class="text-light mb-4">Delivering delicious meals to your doorstep with speed and care. Your satisfaction is our priority.</p>
+                    <div class="social-links d-flex gap-3">
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-circle text-white text-decoration-none" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1);">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-circle text-white text-decoration-none" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1);">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-circle text-white text-decoration-none" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1);">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="d-flex align-items-center justify-content-center rounded-circle text-white text-decoration-none" style="width: 40px; height: 40px; background: rgba(255,255,255,0.1);">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="h5 mb-3 position-relative pb-2">Quick Links</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Home</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Restaurants</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Deals & Offers</a></li>
+                        <li class="mb-2"><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="h5 mb-3 position-relative pb-2">Contact Us</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li class="mb-2"><i class="fas fa-map-marker-alt me-2"></i> Uttara, Dhaka</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2"></i> +88 01314764700</li>
+                        <li class="mb-2"><i class="fas fa-envelope me-2"></i> whereisarman@gmail.com</li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <h3 class="h5 mb-3 position-relative pb-2">Newsletter</h3>
+                    <p class="text-light mb-3">Subscribe to our newsletter for the latest updates and offers.</p>
+                    <div class="input-group">
+                        <input type="email" class="form-control" placeholder="Your email address">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright text-center py-3 border-top border-secondary">
+                <p class="mb-0 text-light">&copy; 2025 FoodExpress. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+     
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script> -->
+    
+<!-- <script type="module">
+  import React from 'https://esm.sh/react@18';
+  import ReactDOM from 'https://esm.sh/react-dom@18';
+  import FoodApp from './FoodApp.jsx'; // your file above
+
+  ReactDOM.createRoot(document.getElementById('root')).render(<FoodApp />);
+</script> -->
+<script src="brain.js"></script>
+</body>
+</html>
